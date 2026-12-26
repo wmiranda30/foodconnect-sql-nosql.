@@ -1,91 +1,173 @@
 
 # 🍔 FoodConnect — Banco de Dados SQL e NoSQL
 
-### 📚 Estudo de Caso Acadêmico | Análise e Desenvolvimento de Sistemas
+### 📚 Estudo de Caso Acadêmico e Laboratório Prático de SQL Server
 
 ## 🎯 Sobre o projeto
 
-Este projeto foi desenvolvido a partir de um desafio acadêmico da UNIASSELVI, com o objetivo de analisar soluções de banco de dados para uma plataforma fictícia de delivery chamada **FoodConnect**.
+O **FoodConnect** é um projeto educacional desenvolvido a partir de um estudo de caso da UNIASSELVI, durante minha formação em Análise e Desenvolvimento de Sistemas.
 
-A atividade permitiu compreender como bancos de dados SQL e NoSQL podem trabalhar juntos para melhorar a organização, o desempenho e a segurança das informações.
+O projeto possui duas partes:
+
+- **Estudo teórico:** análise de tecnologias SQL e NoSQL para uma plataforma fictícia de delivery.
+- **Laboratório prático:** criação de um banco de dados no SQL Server, com clientes, pedidos, consultas e relacionamentos entre tabelas.
+
+O objetivo é transformar os conhecimentos estudados em atividades práticas, documentadas e reproduzíveis.
 
 ## 🔎 O problema
 
-A FoodConnect conecta clientes, restaurantes e entregadores.
+A FoodConnect é uma plataforma fictícia que conecta clientes, restaurantes e entregadores.
 
-Durante a análise, foram identificados três desafios principais:
+No estudo acadêmico, foram considerados desafios como:
 
-- Lentidão nas consultas durante horários de maior movimento.
-- Necessidade de armazenar diferentes tipos de informações.
-- Dificuldades relacionadas ao crescimento da plataforma e ao acompanhamento das entregas em tempo real.
+- Consultas lentas durante horários de maior movimento.
+- Armazenamento de informações de diferentes formatos.
+- Crescimento da plataforma.
+- Acompanhamento das entregas em tempo real.
+- Segurança e integridade dos dados.
 
-## 🛠️ Tecnologias analisadas
+## 🛠️ Tecnologias
 
-| Tecnologia | Aplicação proposta |
+| Tecnologia | Utilização |
 |---|---|
-| 🐘 PostgreSQL | Armazenamento de clientes, pedidos e pagamentos |
-| 🍃 MongoDB | Preferências dos usuários e histórico de navegação |
-| ⚡ Redis | Cache e acesso rápido a informações temporárias das entregas |
-| 🔐 SQL e transações ACID | Organização e integridade dos dados |
+| SQL Server | Banco de dados utilizado no laboratório prático |
+| SQL Server Management Studio (SSMS) | Criação e execução das consultas SQL |
+| T-SQL | Linguagem utilizada nos scripts |
+| GitHub | Versionamento e documentação do projeto |
+| PostgreSQL | Tecnologia analisada teoricamente |
+| MongoDB | Tecnologia NoSQL analisada teoricamente |
+| Redis | Tecnologia de cache analisada teoricamente |
 
-## 💡 Proposta de solução
+**Importante:** PostgreSQL, MongoDB e Redis fazem parte do estudo conceitual. Não foram implementados neste laboratório.
 
-A análise propõe combinar diferentes tecnologias de armazenamento conforme as necessidades da plataforma.
+## 🗄️ Estrutura do laboratório prático
 
-### 1. Banco de dados relacional
+O banco de dados utilizado é `FoodConnect_Lab`.
 
-Utilizar PostgreSQL para organizar informações estruturadas, como cadastros, pedidos e pagamentos.
+### Tabela Clientes
 
-### 2. Banco de dados NoSQL
+Armazena informações fictícias dos clientes:
 
-Utilizar MongoDB para informações mais flexíveis, como preferências e histórico de navegação.
+| id_cliente | nome | cidade |
+|---|---|---|
+| 1 | Ana | São Luís |
+| 2 | João | Imperatriz |
+| 3 | Carla | Bacabal |
+| 4 | Pedro | Caxias |
+| 5 | Mariana | São Luís |
 
-### 3. Desempenho e cache
+### Tabela Pedidos
 
-Utilizar Redis para acelerar consultas frequentes e armazenar temporariamente informações das entregas.
+Registra as compras fictícias:
 
-### 4. Integração e segurança
+| id_pedido | id_cliente | produto | valor |
+|---|---|---|---|
+| 101 | 1 | Pizza | 39,90 |
+| 102 | 2 | Hambúrguer | 25,50 |
+| 103 | 1 | Suco | 8,00 |
+| 104 | 3 | Marmita | 22,90 |
+| 105 | 5 | Salada | 18,90 |
 
-Considerar mecanismos de integração, controle de acesso, criptografia, backups e proteção dos dados conforme a LGPD.
+As tabelas são relacionadas pelo campo `id_cliente`, utilizando uma chave estrangeira (*FOREIGN KEY*).
 
-## 📖 Principais aprendizados
+Isso permite que um cliente possua vários pedidos sem precisar ser cadastrado novamente.
 
-Durante o estudo de caso, pude compreender:
+## 📁 Arquivos do projeto
 
-- As diferenças entre bancos SQL e NoSQL.
-- A importância da modelagem de dados.
-- O papel das transações ACID.
-- Como índices e cache podem melhorar o desempenho.
-- A importância da escalabilidade e da segurança.
-- Como escolher tecnologias de acordo com as necessidades de negócio.
+| Arquivo | Descrição |
+|---|---|
+| `README.md` | Apresentação e documentação do projeto |
+| `01-consulta-clientes.sql` | Consulta inicial à tabela de clientes |
+| `02-estrutura-e-dados.sql` | Criação do banco, tabela Clientes e dados fictícios |
+| `03-consultas-e-contagens.sql` | Exercícios de consultas e contagens |
+| `04-criacao-tabela-pedidos.sql` | Criação da tabela Pedidos e inserção de pedidos fictícios |
+| `05-consulta-inner-join.sql` | Relacionamento de clientes e pedidos |
 
-## 🚀 Próximas etapas práticas
+## 🚀 Como executar
 
-- [ ] Criar uma base de dados fictícia no SQL Server.
-- [ ] Desenvolver tabelas de clientes, restaurantes e pedidos.
-- [ ] Inserir registros fictícios.
-- [ ] Praticar consultas com SELECT, WHERE e JOIN.
-- [ ] Documentar os resultados das consultas.
-- [ ] Publicar scripts SQL neste repositório.
+### Pré-requisitos
 
-## 📌 Status do projeto
+- Microsoft SQL Server, com uma instância disponível.
+- SQL Server Management Studio (SSMS).
+- Acesso para criar um banco de dados e executar consultas.
 
-✅ Análise teórica concluída.
+### Ordem de execução
 
-⏳ Implementação prática em planejamento.
+1. Abra o SSMS e conecte-se à sua instância do SQL Server.
+2. Execute `02-estrutura-e-dados.sql` para criar o banco e cadastrar os clientes fictícios.
+3. Execute `04-criacao-tabela-pedidos.sql` para criar a tabela de pedidos e cadastrar os pedidos.
+4. Execute `03-consultas-e-contagens.sql` para praticar as consultas e contagens.
+5. Execute `05-consulta-inner-join.sql` para visualizar os clientes com seus respectivos pedidos.
 
-**Observação:** as tecnologias PostgreSQL, MongoDB e Redis foram analisadas como propostas de solução. O projeto ainda não representa um sistema implementado.
+O arquivo `01-consulta-clientes.sql` é um exercício introdutório para consultar clientes após a criação do banco.
+
+Os scripts 02 e 04 foram estruturados para evitar a duplicação dos identificadores fictícios já cadastrados. A reprodução completa em uma instalação limpa ainda será validada.
+
+**Aviso:** utilize uma instância de teste. Os scripts são materiais educativos, não uma aplicação de produção.
+
+## 💻 Exemplo de consulta SQL
+
+Consulta para relacionar os clientes aos produtos comprados:
+
+```sql
+SELECT
+    c.nome,
+    p.produto,
+    p.valor
+FROM dbo.Clientes AS c
+INNER JOIN dbo.Pedidos AS p
+    ON c.id_cliente = p.id_cliente
+ORDER BY c.nome;
+```
+
+**Resultado obtido no laboratório:** cinco pedidos relacionados aos seus clientes, incluindo dois pedidos realizados por Ana.
+
+## 📖 O que aprendi
+
+Durante o desenvolvimento, pratiquei:
+
+- Criação de bancos de dados e tabelas.
+- Inserção de registros fictícios.
+- Consultas com `SELECT` e `FROM`.
+- Filtros com `WHERE`.
+- Ordenação com `ORDER BY`, `ASC` e `DESC`.
+- Contagens utilizando `COUNT(*)`.
+- Utilização de `AS` para nomear resultados.
+- Chaves primárias e estrangeiras.
+- Relacionamento entre tabelas com `INNER JOIN`.
+- Identificação de erros de execução e registros duplicados.
+- Organização e publicação de arquivos no GitHub.
+
+O projeto também contribuiu para compreender a diferença entre selecionar, filtrar, ordenar e relacionar informações.
+
+## ✅ Status do projeto
+
+- [x] Estudo acadêmico de SQL e NoSQL.
+- [x] Criação do banco de dados.
+- [x] Cadastro dos clientes fictícios.
+- [x] Criação da tabela de pedidos.
+- [x] Cadastro dos pedidos.
+- [x] Consultas e contagens.
+- [x] Teste prático de `INNER JOIN`.
+- [x] Publicação dos arquivos SQL no GitHub.
+- [ ] Validação da execução completa dos scripts em ambiente de teste.
+- [ ] Revisão final e encerramento do projeto.
+
+**Situação atual:** laboratório funcional, em fase de validação e documentação final.
 
 ## 📚 Referências
 
+- [Microsoft SQL Server](https://learn.microsoft.com/pt-br/sql/sql-server/)
 - [PostgreSQL Documentation](https://www.postgresql.org/docs/)
 - [MongoDB Documentation](https://www.mongodb.com/docs/)
 - [Redis Documentation](https://redis.io/docs/)
 
 ---
 
-### 💜 Minha jornada em tecnologia
+## 💜 Minha jornada em tecnologia
 
-Este projeto faz parte da minha formação em Análise e Desenvolvimento de Sistemas e do desenvolvimento do meu portfólio profissional.
+Sou estudante de Análise e Desenvolvimento de Sistemas e estou construindo meu portfólio profissional por meio de projetos práticos.
 
-**Aprender, praticar, documentar e evoluir!** 🚀
+O FoodConnect representa uma etapa do meu aprendizado em bancos de dados, programação e organização de projetos no GitHub.
+
+**Aprender, praticar, compreender, documentar e evoluir!** 🚀
